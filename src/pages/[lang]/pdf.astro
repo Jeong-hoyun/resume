@@ -1,14 +1,15 @@
 ---
 import Document from '../../layouts/Document.astro';
-import ResumeContent from '../../components/ResumeContent.astro';
-import CareerContent from '../../components/CareerContent.astro';
-import PortfolioContent from '../../components/PortfolioContent.astro';
-import { languages, translator, type Language } from '../../lib/i18n';
+import CombinedContent from '../../components/CombinedContent.astro';
+import { languages, path, translator, type Language } from '../../lib/i18n';
 import '../../styles/pdf-preview.css';
 
 export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
 const lang = Astro.params.lang as Language;
 const t = translator(lang);
+const wordRoute = path(lang, 'hoyun-jung.docx');
+// Astro applies the trailing-slash setting in dev. The static build emits a file.
+const wordDownload = import.meta.env.DEV ? wordRoute : wordRoute.slice(0, -1);
 ---
 <Document lang={lang} page="pdf">
   <div class="pdf-toolbar">
@@ -17,13 +18,14 @@ const t = translator(lang);
         <a href={`#${section}`}>{t(`nav.${section}`)}</a>
       )}
     </nav>
-    <button type="button" class="primary-link" data-print>
-      {lang === 'ko' ? 'A4 인쇄 미리보기' : 'A4印刷プレビュー'}
-    </button>
+    <div class="pdf-actions">
+      <a class="primary-link" href={wordDownload} download>
+        {lang === 'ko' ? 'Word 다운로드' : 'Wordをダウンロード'}
+      </a>
+      <button type="button" class="primary-link" data-print>
+        {lang === 'ko' ? 'A4 인쇄 미리보기' : 'A4印刷プレビュー'}
+      </button>
+    </div>
   </div>
-  <div class="pdf-document">
-    <section class="pdf-sheet" id="resume"><ResumeContent lang={lang} combined /></section>
-    <section class="pdf-sheet" id="career"><CareerContent lang={lang} combined /></section>
-    <section class="pdf-sheet" id="portfolio"><PortfolioContent lang={lang} combined /></section>
-  </div>
+  <CombinedContent lang={lang} />
 </Document>

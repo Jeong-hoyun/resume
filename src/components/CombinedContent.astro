@@ -1,0 +1,14 @@
+---
+import ResumeContent from './ResumeContent.astro';
+import CareerContent from './CareerContent.astro';
+import PortfolioContent from './PortfolioContent.astro';
+import type { Language } from '../lib/i18n';
+
+interface Props { lang: Language; }
+const { lang } = Astro.props;
+---
+<div class="pdf-document">
+  <section class="pdf-sheet" id="resume"><ResumeContent lang={lang} combined /></section>
+  <section class="pdf-sheet" id="career"><CareerContent lang={lang} combined /></section>
+  <section class="pdf-sheet" id="portfolio"><PortfolioContent lang={lang} combined /></section>
+</div>

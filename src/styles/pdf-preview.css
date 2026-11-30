@@ -28,6 +28,12 @@
   text-underline-offset: 4px;
 }
 
+.pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .pdf-toolbar button {
   border: 0;
 }

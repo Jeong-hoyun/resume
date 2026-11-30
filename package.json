@@ -16,6 +16,10 @@
     "build:sync": "npm run i18n:sync && npm run build",
     "test": "node --test scripts/*.test.mjs"
   },
-  "dependencies": { "astro": "^6.0.0" },
+  "dependencies": {
+    "astro": "^6.0.0",
+    "docx": "^9.16.2",
+    "parse5": "^8.1.1"
+  },
   "devDependencies": { "@astrojs/check": "^0.9.4", "typescript": "^5.9.3" }
 }
