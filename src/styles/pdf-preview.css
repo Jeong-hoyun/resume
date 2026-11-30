@@ -1,0 +1,140 @@
+.pdf-preview .main-column {
+  background: var(--canvas);
+}
+
+.pdf-preview main {
+  max-width: 246mm;
+  padding-inline: clamp(12px, 3vw, 28px);
+}
+
+.pdf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 20px;
+}
+
+.pdf-toolbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+
+.pdf-toolbar nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pdf-toolbar button {
+  border: 0;
+}
+
+.pdf-document {
+  display: grid;
+  gap: 24px;
+}
+
+.pdf-sheet {
+  min-width: 0;
+  padding: clamp(20px, 5vw, 16mm) clamp(14px, 4vw, 15mm);
+  background: var(--paper);
+  box-shadow: 0 1px 3px #20314c26;
+}
+
+.pdf-sheet .page-intro,
+.pdf-sheet .resume-hero {
+  padding-top: 0;
+}
+
+.pdf-sheet .resume-hero {
+  display: block;
+}
+
+.pdf-sheet .hero-name {
+  display: block;
+}
+
+.pdf-sheet .hero-art {
+  display: none;
+}
+
+.pdf-sheet .portfolio-cases {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 760px) {
+  .pdf-preview .document-nav {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+}
+
+@media print {
+  .pdf-preview .main-column {
+    background: white;
+  }
+
+  .pdf-preview main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .pdf-toolbar {
+    display: none;
+  }
+
+  .pdf-document {
+    display: block;
+  }
+
+  .pdf-sheet {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .pdf-sheet + .pdf-sheet {
+    break-before: page;
+  }
+
+  .pdf-sheet h2,
+  .pdf-sheet h3 {
+    break-after: avoid;
+  }
+
+  .pdf-sheet figure,
+  .pdf-sheet table {
+    break-inside: avoid;
+  }
+
+  .pdf-sheet .snippet-code {
+    overflow: visible;
+  }
+
+  .pdf-sheet .snippet-code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .pdf-sheet .measurement {
+    break-inside: auto;
+  }
+
+  .pdf-sheet .contact-section {
+    display: block !important;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 12px 16px;
+    break-inside: avoid;
+  }
+
+  .pdf-sheet .contact-section p {
+    display: none;
+  }
+
+  .pdf-sheet .contact-section > div {
+    margin-top: 4px;
+  }
+}
