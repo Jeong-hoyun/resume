@@ -24,6 +24,7 @@ export const projects = [
   { id: 'tax', company: 'officebusters', start: '2020-07', end: '2020-10', tags: ['MySQL', 'Migration'] },
   { id: 'seo', company: 'officebusters', start: '2019-07', end: '2020-04', tags: ['PHP', 'Apache', 'JSON-LD'] },
   { id: 'paneo', company: null, tags: ['Kotlin', 'Jetpack Compose', 'GitHub Actions'], featured: true },
+  { id: 'local-port-manager', company: null, tags: ['C', 'Objective-C', 'AppKit', 'GitHub Actions'], featured: true, link: 'https://github.com/Jeong-hoyun/Local-Port-Manager', linkLabel: 'GitHub' },
 ];
 
 // Internal measurement: Playwright Galaxy S20 Ultra emulation, 3 runs/type, median; mean of type improvement rates.
