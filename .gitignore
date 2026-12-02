@@ -9,3 +9,5 @@ tmp/
 *service-account*.json
 *credentials*.json
 resume.md
+# Local Netlify folder
+.netlify

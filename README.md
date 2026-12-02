@@ -147,3 +147,13 @@ BASE_PATH=/resume
 - 배포 도메인을 `SITE_URL`로 설정하면 해당 주소의 canonical·alternate 링크가 생성됩니다. 로그인이나 시트 인증은 일반 빌드에 필요하지 않습니다.
 
 소스 GitHub 저장소 연결과 웹 호스팅 배포는 별개입니다. 로그인, 비공개 문서·권한 관리는 포함하지 않았습니다.
+
+### 기업별 지원서
+
+공고별 문구와 연결할 프로젝트 ID는 `content/applications/`에 보관합니다. 새 공고 파일을 만들고 `content/applications/index.mjs`에 등록하면 같은 템플릿을 사용합니다. `netlify/functions/application.mjs`가 토큰을 검증하고 지원서를 반환합니다. 공개 정적 빌드에는 지원서 HTML이 포함되지 않습니다.
+
+1. 로컬에서 `node -p "require('node:crypto').randomBytes(32).toString('hex')"`를 실행해 공고마다 다른 토큰을 발급합니다.
+2. Netlify 환경변수에 해당 지원서의 `tokenEnv` 이름으로 토큰을 저장합니다. 키다리스튜디오용 이름은 `APPLICATION_TOKEN_KIDARI_WEB`입니다. Functions에서 읽을 수 있도록 설정하고 배포합니다.
+3. `https://<사이트 도메인>/apply/<토큰>/`을 전달합니다. 링크 소지자는 로그인 없이 열람할 수 있습니다. 회수·재발급하려면 해당 환경변수를 삭제하거나 교체한 뒤 다시 배포합니다.
+
+이 경로에는 Netlify Functions가 포함된 배포가 필요합니다. `dist/`만 업로드하거나 `npm run dev`로 Astro만 실행하면 공개 페이지를 볼 수 있습니다. 지원서 원문은 저장소에 있으므로 저장소 열람 권한도 확인하세요.
