@@ -40,7 +40,8 @@ function renderProjects(entries) {
 }
 
 function renderApplication(application) {
-  const title = escapeHtml(`${application.company} ${application.role} 지원`);
+  const team = `${application.company} ${application.team}`;
+  const title = escapeHtml(`${team} ${application.role} 지원`);
   return `<!doctype html>
 <html lang="ko">
 <head>
@@ -72,8 +73,8 @@ function renderApplication(application) {
 <body>
 <main class="sheet">
   <header>
-    <p class="label">정호윤 · 웹 프론트엔드 개발자</p>
-    <h1>${title}</h1>
+    <p class="label">${escapeHtml(team)} 지원</p>
+    <h1>정호윤 | 프론트엔드 개발자</h1>
     <p>${escapeHtml(application.intro)}</p>
   </header>
   ${renderProjects(application.cases)}

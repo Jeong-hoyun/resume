@@ -2,7 +2,8 @@ import { performance } from '../projects.mjs';
 
 export default {
   company: '키다리스튜디오',
-  role: 'Web개발팀 프론트엔드',
+  team: 'Web개발팀',
+  role: '프론트엔드',
   tokenEnv: 'APPLICATION_TOKEN_KIDARI_WEB',
   intro: 'React로 숏폼 플레이어를 개발하고 라이브 플레이어의 첫 화면을 개선해 온 프론트엔드 개발자 정호윤입니다. 콘텐츠를 고르는 순간부터 첫 컷이 뜨고 다음 화로 넘어가기까지, 독자의 읽기 흐름이 끊기지 않는 웹을 만들고 싶습니다.',
   cases: [
