@@ -73,7 +73,7 @@ function renderApplication(application) {
 <body>
 <main class="sheet">
   <header>
-    <p class="label">${escapeHtml(team)} 지원</p>
+    <p class="label">${escapeHtml(application.heading ?? `${team} 지원`)}</p>
     <h1>정호윤 | 프론트엔드 개발자</h1>
     <p>${escapeHtml(application.intro)}</p>
   </header>

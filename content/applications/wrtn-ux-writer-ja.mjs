@@ -2,6 +2,7 @@ export default {
   company: '뤼튼테크놀로지스',
   team: 'AI Story본부',
   role: 'UX Writer (Japanese)',
+  heading: '뤼튼테크놀로지스 · UX Writer (Japanese) 지원',
   tokenEnv: 'APPLICATION_TOKEN_WRTN_UX_WRITER_JA',
   intro: '일본 오피스버스터즈에서 웹 디렉터로 근무하고, 모비두에서 라이브·숏폼 서비스의 프론트엔드를 개발한 정호윤입니다. JLPT N1을 취득했으며, 일본 B2B 웹 서비스 운영과 플레이어·CMS의 일본어 대응을 경험했습니다. 캬라푸에서는 캐릭터를 고르고 대화를 시작하는 흐름에 맞춰 일본어 UI 문구를 쓰고, 오류가 생겼을 때 사용자가 다음에 무엇을 할 수 있는지 짧고 분명하게 안내하고 싶습니다.',
   cases: [
