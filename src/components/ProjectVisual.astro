@@ -16,26 +16,58 @@ const t = translator(lang);
   {type === 'local-port-manager' && (
     <Image class="port-preview" src={portManagerScreenshot} alt="" width={900} />
   )}
-  {type === 'admin' && <div class="migration-flow"><span>Vue 2</span><span>→</span><span>Next.js</span></div>}
+  {type === 'admin' && <div class="admin-migration-preview">
+    <div class="migration-url">{lang === 'ko' ? '기존 접속 URL 유지' : '既存の入口URLを維持'}</div>
+    <div class="migration-apps">
+      <div>
+        <small>{lang === 'ko' ? '전환 전' : '移行前'}</small>{' '}
+        <strong>Vue 2</strong>
+      </div>
+      <span>→</span>
+      <div>
+        <small>{lang === 'ko' ? '전환 후' : '移行後'}</small>{' '}
+        <strong>Next.js</strong>
+      </div>
+    </div>
+  </div>}
 </div>
 
 <style>
   .visual-admin {
-    background: var(--canvas);
+    background: var(--pale);
   }
-  .migration-flow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .admin-migration-preview {
+    width: min(76%, 280px);
+    text-align: center;
+  }
+  .migration-url {
+    border-bottom: 1px solid var(--blue);
+    padding-bottom: 8px;
     color: var(--blue);
+    font-size: 12px;
     font-weight: 600;
   }
-  .migration-flow span:nth-child(odd) {
-    padding: 8px 14px;
+  .migration-apps {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .migration-apps div {
+    padding: 8px 4px;
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--paper);
-    color: var(--ink);
+  }
+  .migration-apps small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .migration-apps strong {
+    display: block;
+    font-size: 14px;
   }
   .port-preview {
     width: 100%;
