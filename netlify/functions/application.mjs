@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { applications } from '../../content/applications/index.mjs';
 import translations from '../../content/generated/translations.json' with { type: 'json' };
 import { messages } from '../../content/messages.mjs';
-import { projects } from '../../content/projects.mjs';
+import { companies, profile, projects } from '../../content/projects.mjs';
 
 export const config = {
   path: ['/apply/:token', '/apply/:token/'],
@@ -40,10 +40,19 @@ function renderProjects(entries) {
 }
 
 function renderApplication(application) {
-  const team = `${application.company} ${application.team}`;
+  const team = [application.company, application.team].filter(Boolean).join(' ');
   const title = escapeHtml(`${team} ${application.role} 지원`);
+  const printResume = application.printResume;
+  const career = printResume ? `<section class="print-career">
+    <h2>경력</h2>
+    <ul>${companies.map(({ id, start, end }) => `<li>
+      <strong>${escapeHtml(translations.ko[`company.${id}`])}</strong>
+      <span>${escapeHtml(translations.ko[`company.${id}.role`])}</span>
+      <span>${escapeHtml(start.replace('-', '.'))} - ${escapeHtml(end.replace('-', '.'))}</span>
+    </li>`).join('')}</ul>
+  </section>` : '';
   return `<!doctype html>
-<html lang="ko">
+<html lang="ko"${printResume ? ' class="compact-application"' : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -68,6 +77,28 @@ function renderApplication(application) {
     a { color: #345cce; text-underline-offset: .2em; }
     a:focus-visible { outline: 2px solid #345cce; outline-offset: 3px; }
     footer { margin-top: 34px; border-top: 1px solid #dfe5ee; }
+    .print-contact { display: none; }
+    .print-career ul { padding: 0; margin: 8px 0 0; list-style: none; }
+    .print-career li { display: flex; flex-wrap: wrap; gap: 0 12px; }
+    .print-career li + li { margin-top: 5px; }
+    @page compact-application { size: A4; margin: 16mm 17mm; }
+    @media print {
+      .compact-application { color: #18212b; background: #fff; font: 11.5pt/1.5 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+      .compact-application .sheet { page: compact-application; max-width: none; margin: 0; padding: 0; }
+      .compact-application header { border-top: 0; padding-top: 0; }
+      .compact-application h1 { font-size: 18pt; margin-block: 1mm 3mm; }
+      .compact-application h2 { font-size: 12.5pt; }
+      .compact-application h3 { font-size: 11.5pt; }
+      .compact-application h2 { break-after: avoid; }
+      .compact-application section { margin-top: 5mm; padding-top: 2mm; }
+      .compact-application article { margin-top: 3mm; border: 0; padding: 0; break-inside: avoid; }
+      .compact-application p { margin-top: 1mm; }
+      .compact-application .label { font-size: 10pt; }
+      .compact-application article .label, .compact-application .tags,
+      .compact-application article a, .compact-application .screen-contact { display: none; }
+      .compact-application footer { margin-top: 5mm; padding-top: 1mm; font-size: 10pt; }
+      .compact-application .print-contact { display: block; }
+    }
   </style>
 </head>
 <body>
@@ -78,7 +109,11 @@ function renderApplication(application) {
     <p>${escapeHtml(application.intro)}</p>
   </header>
   ${renderProjects(application.cases)}
-  <footer><p><a href="/ko/resume/">전체 이력서 보기</a></p></footer>
+  ${career}
+  <footer>
+    <p class="screen-contact"><a href="/ko/resume/">전체 이력서 보기</a></p>
+    ${printResume ? `<p class="print-contact"><a href="${escapeHtml(profile.github)}">${escapeHtml(profile.github.replace('https://', ''))}</a></p>` : ''}
+  </footer>
 </main>
 </body>
 </html>`;
