@@ -6,7 +6,7 @@ import { projects } from '../../content/projects.mjs';
 interface Props { lang: Language; combined?: boolean; }
 const { lang, combined = false } = Astro.props;
 const t = translator(lang);
-const selected = ['performance', 'accessibility', 'sdk', 'ai-review', 'paneo', 'local-port-manager'].map(id => projects.find(p => p.id === id)!);
+const selected = ['performance', 'accessibility', 'sdk', 'ai-review', 'admin', 'paneo', 'local-port-manager'].map(id => projects.find(p => p.id === id)!);
 ---
   <section class="page-intro portfolio-intro"><h1>{heading(lang, 'portfolio.title')}</h1><p>{t('portfolio.intro')}</p></section>
   {!combined && <>

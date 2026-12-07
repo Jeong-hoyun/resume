@@ -16,9 +16,27 @@ const t = translator(lang);
   {type === 'local-port-manager' && (
     <Image class="port-preview" src={portManagerScreenshot} alt="" width={900} />
   )}
+  {type === 'admin' && <div class="migration-flow"><span>Vue 2</span><span>→</span><span>Next.js</span></div>}
 </div>
 
 <style>
+  .visual-admin {
+    background: var(--canvas);
+  }
+  .migration-flow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .migration-flow span:nth-child(odd) {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+  }
   .port-preview {
     width: 100%;
     height: 100%;

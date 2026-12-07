@@ -3,6 +3,7 @@ import { translator, date, type Language, type MessageKey } from '../lib/i18n';
 import { Image } from 'astro:assets';
 import { Code } from 'astro:components';
 import portManagerScreenshot from '../assets/local-port-manager.png';
+import adminMigrationArchitecture from '../assets/admin-migration-architecture.png';
 import voiceoverScreenshot from '../assets/sauceclip-voiceover.png';
 import liveScreenshot from '../../saucelive-yanolja-current.png';
 import { messages } from '../../content/messages.mjs';
@@ -65,7 +66,21 @@ const implementationDetail = portfolio && Object.hasOwn(messages, detailKey)
   </section>}
   {implementationDetail.length > 0 && <details class="implementation-detail" open={expandDetails}>
     <summary>{t('ui.implementationDetail')}</summary>
-    {implementationDetail.map(paragraph => <p>{paragraph}</p>)}
+    {implementationDetail.map((paragraph, index) => (
+      <>
+        <p>{paragraph}</p>
+        {p.id === 'admin' && index === 0 && <figure class="evidence migration-evidence">
+          <Image
+            src={adminMigrationArchitecture}
+            alt={lang === 'ko' ? '전환 전에는 Vue 2가 Next.js 화면을, 전환 후에는 Next.js가 남은 Vue 2 화면을 iframe으로 불러오는 구조' : '移行前はVue 2がNext.jsのページを、移行後はNext.jsが残りのVue 2のページをiframeで読み込む構成'}
+          />
+          <figcaption>
+            <p>{lang === 'ko' ? '기존 접속 URL은 유지하고, 인증·메뉴·라우팅을 담당하는 앱을 Vue 2에서 Next.js로 전환했습니다. 이전이 남은 Vue 화면은 별도 주소에서 iframe으로 불러왔습니다.' : '既存の入口URLを維持したまま、認証・メニュー・ルーティングを担当するアプリをVue 2からNext.jsへ移行しました。移行が残っていたVueのページは別のURLからiframeで読み込みました。'}</p>
+            <a class="text-link evidence-link" href={p.link} target="_blank" rel="noreferrer">{lang === 'ko' ? '출처 · Sauce Techlog' : '出典 · Sauce Techlog'} ↗</a>
+          </figcaption>
+        </figure>}
+      </>
+    ))}
     {implementationSnippets[p.id]?.map(snippet => (
       <details class="implementation-snippet" open={expandDetails}>
         <summary><span>{snippet.label[lang]}</span><span class="snippet-label">{t('code.illustrative')}</span></summary>
@@ -112,6 +127,18 @@ const implementationDetail = portfolio && Object.hasOwn(messages, detailKey)
   .port-manager-evidence figcaption {
     margin-top: 8px;
     color: var(--muted);
+  }
+  .migration-evidence {
+    max-width: 773px;
+    margin: 16px auto 20px;
+  }
+  .migration-evidence img {
+    max-width: 100%;
+    height: auto;
+  }
+  .migration-evidence figcaption {
+    max-width: none;
+    padding-inline: 9%;
   }
   .live-evidence {
     display: flex;

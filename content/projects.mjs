@@ -15,7 +15,7 @@ export const projects = [
   { id: 'ai-review', company: 'mobidoo', start: '2026-03', end: '2026-04', tags: ['n8n', 'Claude API', 'GitLab Webhook'], featured: true, link: profile.blog },
   { id: 'performance', company: 'mobidoo', start: '2025-12', end: '2026-04', tags: ['Vite', 'Playwright', 'Web Performance'], featured: true },
   { id: 'sdk', company: 'mobidoo', start: '2025-09', end: '2026-01', tags: ['TypeScript', 'Vitest', 'GitLab CI'], featured: true },
-  { id: 'admin', company: 'mobidoo', start: '2024-07', end: '2025-06', tags: ['Vue', 'React', 'Next.js'] },
+  { id: 'admin', company: 'mobidoo', start: '2024-07', end: '2025-06', tags: ['Vue 2', 'Next.js', 'postMessage'], link: 'https://sauce.im/blog/techlog-goodbye-hello-nextjs', linkLabel: 'Sauce Techlog' },
   { id: 'timeshift', company: 'mobidoo', start: '2024-05', end: '2024-07', tags: ['Video', 'iOS', 'WebView'] },
   { id: 'pip', company: 'mobidoo', start: '2024-02', end: '2024-06', tags: ['Web SDK', 'postMessage', 'interactjs'] },
   { id: 'engagekit', company: 'mobidoo', start: facts.projects.engagekit.startDate, end: facts.projects.engagekit.endDate, tags: ['Socket.IO', 'Kinesis', 'Lottie'] },
