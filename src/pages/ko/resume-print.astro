@@ -1,0 +1,178 @@
+---
+import { companies, facts, performance, profile } from '../../../content/projects.mjs';
+import { date, path, translator, type MessageKey } from '../../lib/i18n';
+
+const t = translator('ko');
+const { fcp, lcp } = performance.improvements;
+const strengths = [
+  {
+    title: '플레이어 성능',
+    text: `방송 포스터를 먼저 표시하고 재생 코드는 필요할 때 불러오도록 바꿨습니다. 내부 측정 결과 FCP는 ${fcp}%, LCP는 ${lcp}% 줄었습니다.`,
+  },
+  {
+    title: '접근성',
+    text: '숏폼에서 키보드로 클립을 넘기고, 상품 패널을 닫으면 열었던 버튼으로 포커스가 돌아오도록 구현했습니다. VoiceOver·TalkBack과 E2E 테스트로 확인했습니다.',
+  },
+  {
+    title: '관리 화면 이전',
+    text: '기존 URL을 유지하며 관리자 서비스를 이전하는 팀 작업에서 계정·상점·상품 화면을 Vue 2에서 Next.js로 옮기고, 두 앱 사이의 실시간 통계를 연결했습니다.',
+  },
+];
+const work = {
+  mobidoo: [
+    '라이브 방송에서 시청 시간에 따른 보상 기능을 개발하고, Socket.IO로 퀴즈 진행과 당첨 상태를 시청자 화면에 실시간으로 반영했습니다.',
+    '쇼핑몰마다 다른 구매·가입·상품 조회 기록을 같은 형식으로 수집하는 Web SDK를 개발했습니다. 단위 테스트에 실패하면 배포되지 않도록 GitLab CI를 설정했습니다.',
+    'GitLab에 병합 요청이 올라오면 Claude가 바뀐 코드를 팀 규칙에 따라 검토하고, 변경된 줄에 댓글을 남기도록 n8n으로 자동화했습니다.',
+  ],
+  officebusters: [
+    '상품 클릭 수와 검색 지표를 차트와 표로 보여주는 대시보드를 개발했습니다. 운영자는 개발자에게 SQL 조회를 요청하지 않고 직접 비교할 수 있게 됐습니다.',
+    '검색어별 랜딩 페이지와 운영자가 키워드를 직접 등록하는 관리 화면을 개발했습니다. 적용 후 자연 검색 유입이 약 5% 증가했습니다.',
+  ],
+};
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t('name')} | 제출용 이력서</title>
+  </head>
+  <body>
+    <nav class="print-tools" aria-label="이력서 도구">
+      <a href={path('ko', 'resume')}>웹 이력서</a>
+      <button type="button" id="print-resume">인쇄 / PDF 저장</button>
+    </nav>
+    <main class="resume-sheet">
+      <header class="identity">
+        <h1>{t('name')}</h1>
+        <p>{t('role')}</p>
+      </header>
+      <section aria-labelledby="strengths">
+        <h2 id="strengths">핵심 강점</h2>
+        <dl class="strengths">
+          {strengths.map(strength => <div><dt>{strength.title}</dt><dd>{strength.text}</dd></div>)}
+        </dl>
+      </section>
+      <section aria-labelledby="experience">
+        <h2 id="experience">경력</h2>
+        {companies.map(company => (
+          <article class="job">
+            <header>
+              <div>
+                <h3>{t(`company.${company.id}` as MessageKey)}</h3>
+                <p>{t(`company.${company.id}.role` as MessageKey)}</p>
+              </div>
+              <p class="period">{date(company.start)} - {date(company.end)}</p>
+            </header>
+            <ul>{work[company.id as keyof typeof work]?.map(line => <li>{line}</li>)}</ul>
+          </article>
+        ))}
+      </section>
+      <section aria-labelledby="skills">
+        <h2 id="skills">기술</h2>
+        <p>{profile.skills.join(' · ')}</p>
+      </section>
+      <section aria-labelledby="education">
+        <h2 id="education">학력</h2>
+        <p class="education-row">
+          <span>{t('education.school')}</span>
+          <span class="period">{date(facts.education.koreaMaritimeUniversity.graduationDate)} 졸업</span>
+        </p>
+      </section>
+      <footer><a href={profile.github}>{profile.github.replace('https://', '')}</a></footer>
+    </main>
+    <script>
+      document.getElementById('print-resume')?.addEventListener('click', () => window.print());
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 16mm 17mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #eef1f4;
+    color: #18212b;
+    font: 11.5pt/1.5 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+
+  h1, h2, h3, p, dl, dd, ul { margin: 0; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #315488; outline-offset: 3px; }
+
+  .print-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(210mm, calc(100% - 24px));
+    margin: 16px auto 10px;
+  }
+
+  .print-tools button {
+    border: 1px solid #334155;
+    border-radius: 4px;
+    padding: 5px 12px;
+    background: #243247;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .resume-sheet {
+    width: min(210mm, calc(100% - 24px));
+    margin: 0 auto 24px;
+    padding: 16mm 17mm;
+    background: #fff;
+  }
+
+  .identity { margin-bottom: 5mm; }
+  .identity h1 { font-size: 18pt; line-height: 1.2; }
+  .identity p { margin-top: 1mm; color: #425064; }
+  .resume-sheet section + section { margin-top: 5mm; }
+  .resume-sheet h2 {
+    margin-bottom: 2mm;
+    padding-bottom: 1mm;
+    border-bottom: 1px solid #c9d0d8;
+    font-size: 12.5pt;
+  }
+
+  .strengths > div {
+    display: grid;
+    grid-template-columns: 27mm minmax(0, 1fr);
+    gap: 2mm;
+  }
+  .strengths > div + div { margin-top: 1mm; }
+  .strengths dt { font-weight: 700; }
+
+  .job + .job { margin-top: 4mm; }
+  .job header, .education-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3mm; }
+  .job h3 { font-size: 12pt; }
+  .job header p { color: #425064; font-size: 10.5pt; }
+  .period { white-space: nowrap; }
+  .job ul { padding-inline-start: 5mm; margin-top: 1mm; }
+  .job li + li { margin-top: 1mm; }
+  .education-row .period { color: #425064; font-size: 10.5pt; }
+
+  .resume-sheet footer { margin-top: 4mm; font-size: 9.5pt; color: #425064; }
+
+  @media screen and (max-width: 600px) {
+    .resume-sheet { padding: 20px; }
+    .strengths > div { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  @media print {
+    body { background: white; }
+    .print-tools { display: none; }
+    .resume-sheet { width: auto; margin: 0; padding: 0; }
+    .job, .strengths > div { break-inside: avoid; }
+    .resume-sheet h2 { break-after: avoid; }
+  }
+</style>
