@@ -14,6 +14,7 @@
     "i18n:pull": "node --env-file-if-exists=.env scripts/i18n.mjs pull",
     "i18n:sync": "npm run i18n:push && npm run i18n:pull",
     "build:sync": "npm run i18n:sync && npm run build",
+    "apply:link": "node --env-file-if-exists=.env scripts/issue-application-link.mjs",
     "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
