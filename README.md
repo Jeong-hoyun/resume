@@ -152,8 +152,16 @@ BASE_PATH=/resume
 
 공고별 문구와 연결할 프로젝트 ID는 `content/applications/`에 보관합니다. 새 공고 파일을 만들고 `content/applications/index.mjs`에 등록하면 같은 템플릿을 사용합니다. `netlify/functions/application.mjs`가 토큰을 검증하고 지원서를 반환합니다. 공개 정적 빌드에는 지원서 HTML이 포함되지 않습니다.
 
-1. 로컬에서 `node -p "require('node:crypto').randomBytes(32).toString('hex')"`를 실행해 공고마다 다른 토큰을 발급합니다.
-2. Netlify 환경변수에 해당 지원서의 `tokenEnv` 이름으로 토큰을 저장합니다. 키다리스튜디오용 이름은 `APPLICATION_TOKEN_KIDARI_WEB`입니다. Functions에서 읽을 수 있도록 설정하고 배포합니다.
-3. `https://<사이트 도메인>/apply/<토큰>/`을 전달합니다. 링크 소지자는 로그인 없이 열람할 수 있습니다. 회수·재발급하려면 해당 환경변수를 삭제하거나 교체한 뒤 다시 배포합니다.
+1. `node -p "require('node:crypto').randomBytes(32).toString('hex')"`로 서명 키를 생성합니다. Netlify의 Functions 환경 변수에 `APPLICATION_SIGNING_KEY`로 등록하고 배포합니다. 운영과 Deploy Preview에는 서로 다른 키를 등록합니다.
+2. 새 지원서에는 고유한 `id`를 지정하고 `content/applications/index.mjs`에 등록합니다. 기존 지원서는 환경 변수 이름으로부터 ID를 가져옵니다. 예를 들어 `APPLICATION_TOKEN_KIDARI_WEB`의 ID는 `kidari-web`입니다.
+3. 발급할 환경과 동일한 키를 로컬 `.env`에 두고 아래 명령을 실행합니다. 세 번째 인자는 유효 기간(일)이며 생략하면 14일입니다.
+
+```bash
+npm run apply:link -- kidari-web https://resume.example.com 14
+```
+
+함수는 지원서 ID와 만료 시각의 HMAC-SHA256 서명을 검사합니다. 링크를 받은 사람은 만료 전까지 로그인 없이 열 수 있습니다. 발급한 링크와 키는 공개 저장소, PR, 로그에 올리지 않습니다. 특정 지원서의 서명 링크를 모두 회수하려면 해당 지원서의 `linkVersion`을 기본값 1보다 높은 값으로 올린 뒤 배포합니다. 환경의 서명 키를 교체하면 해당 환경에서 발급한 서명 링크가 모두 무효화됩니다.
+
+기존 64자리 토큰 링크는 해당 `tokenEnv` 값이 설정된 동안 열립니다. 기존 링크를 회수하려면 해당 환경 변수를 제거하거나 교체한 뒤 다시 배포합니다.
 
 이 경로에는 Netlify Functions가 포함된 배포가 필요합니다. `dist/`만 업로드하거나 `npm run dev`로 Astro만 실행하면 공개 페이지를 볼 수 있습니다. 지원서 원문은 저장소에 있으므로 저장소 열람 권한도 확인하세요.

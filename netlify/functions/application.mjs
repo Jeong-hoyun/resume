@@ -1,5 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { applications } from '../../content/applications/index.mjs';
+import { verifyApplicationToken } from '../../content/applications/links.mjs';
 import translations from '../../content/generated/translations.json' with { type: 'json' };
 import { messages } from '../../content/messages.mjs';
 import { companies, profile, projects } from '../../content/projects.mjs';
@@ -125,10 +126,12 @@ export default function handler(request, context) {
   }
 
   const token = context.params.token;
-  const application = tokenPattern.test(token) && applications.find(({ tokenEnv }) => {
-    const expected = process.env[tokenEnv];
-    return tokenPattern.test(expected) && timingSafeEqual(Buffer.from(token), Buffer.from(expected));
-  });
+  const application = tokenPattern.test(token)
+    ? applications.find(({ tokenEnv }) => {
+      const expected = tokenEnv && process.env[tokenEnv];
+      return tokenPattern.test(expected) && timingSafeEqual(Buffer.from(token), Buffer.from(expected));
+    })
+    : verifyApplicationToken(token, applications, process.env.APPLICATION_SIGNING_KEY);
 
   if (!application) {
     return new Response(request.method === 'HEAD' ? null : '지원서 링크를 확인해 주세요.', {
